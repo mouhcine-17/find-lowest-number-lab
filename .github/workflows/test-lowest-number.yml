@@ -1,0 +1,31 @@
+name: Test find_lowest_number.py
+
+on:
+  push:
+
+jobs:
+  run-lowest-number-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Run Test 1 (10 numbers)
+        run: |
+          python3 find_lowest_number.py test_data/test1_input.txt test1_output.txt
+          diff test1_output.txt test_data/test1_expected.txt
+
+      - name: Run Test 2 (1 number)
+        run: |
+          python3 find_lowest_number.py test_data/test2_input.txt test2_output.txt
+          diff test2_output.txt test_data/test2_expected.txt
+
+      - name: Run Test 3 (Blank file)
+        run: |
+          python3 find_lowest_number.py test_data/test3_input.txt test3_output.txt
+          diff test3_output.txt test_data/test3_expected.txt
